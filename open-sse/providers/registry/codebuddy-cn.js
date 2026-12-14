@@ -162,8 +162,10 @@ export default {
     stateUrl: "https://copilot.tencent.com/v2/plugin/auth/state",
     tokenUrl: "https://copilot.tencent.com/v2/plugin/auth/token",
     refreshUrl: "https://copilot.tencent.com/v2/plugin/auth/token/refresh",
-    // OAuth 轮询的 UA 与 transport 同步升到 2.186.0。
-    userAgent: "CLI/2.186.0 CodeBuddy/2.186.0",
+    // OAuth 轮询的 UA 必须与 transport 同一个来源（单点常量派生）。
+    // 这里曾手写过一份字面量，2.187.0 追版时被漏掉、整条 OAuth 路径跟了五个版本没动，
+    // 而它不在 providers-baseline 与 golden 快照的抓取范围内，测试全绿也照不出来。
+    userAgent: CODEBUDDY_USER_AGENT,
     platform: "CLI",
     pollInterval: 5000,
   },
