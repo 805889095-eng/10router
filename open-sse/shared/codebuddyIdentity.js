@@ -6,7 +6,7 @@
 // of them always got missed. A stale UA is itself a bot fingerprint (2.108.1 was
 // once 68 releases behind).
 //
-// Verified against `@tencent-ai/codebuddy-code` 2.187.0 — the shipped bundle at
+// Verified against `@tencent-ai/codebuddy-code` 2.191.1 — the shipped bundle at
 // dist/codebuddy-headless.js. Notes from that extraction:
 //   - The official 2.x CLI does NOT emit a literal `CLI/x.y.z CodeBuddy/x.y.z`
 //     User-Agent. It builds one dynamically (CLI/TUI/IDE tokens are present in the
@@ -31,12 +31,20 @@
 //     (macOS file protection, /model panel, plugin mcp.json, Web UI dock), no auth,
 //     header or identity changes; the bundle carried the same nine header names and a
 //     single version literal.
-//   - 2.187.0 is also a version-only move for the fingerprint: its changelog is
+//   - 2.188.0 through 2.191.1 are version-only moves for the fingerprint. The 2.191.1
+//     changelog line about "login device identity" (本地持久化设备标识、客户端版本与平台
+//     请求头注入) covers the DEVICE-REGISTRATION path, not model calls: the bundle's device
+//     module (X-Device-Id / X-Device-Name / X-Device-Token / X-Channel-Device-Id) is only
+//     used by the login/registration reporter, and the model-call header set is identical
+//     to 2.187.0 — same nine names, one version literal, `x-codebuddy-request` still
+//     LOCAL-daemon-only. Never add device headers to model requests: a real CLI does not
+//     send them there.
+//   - 2.187.0 was also a version-only move for the fingerprint: its changelog is
 //     workflow work (session branches, Agent Home DMs/standing agents, WeCom channel,
 //     MCP catalog staleness, traceId handling, history compression). No header was
 //     added or dropped — the bundle still carries the same nine names, `x-codebuddy-request`
 //     still only appears on the LOCAL daemon paths, and there is one version literal.
-export const CODEBUDDY_CLI_VERSION = "2.187.0";
+export const CODEBUDDY_CLI_VERSION = "2.191.1";
 
 /**
  * Attribution headers the CLI attaches to every model call since 2.184.0.

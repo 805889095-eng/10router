@@ -7,8 +7,17 @@
     "link": "可选，显示「了解更多」按钮",
     "note": "id 唯一且不变更（未读红点与已读标记依赖它）；本文件推送到 main 即生效，无需发版"
   },
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-14",
   "items": [
+    {
+      "id": "2026-12-14-216-codebuddy-fingerprint",
+      "date": "2026-12-14",
+      "level": "info",
+      "title": "v2.1.6：CodeBuddy 客户端身份跟进到上游最新 2.191.1",
+      "body": "本版把发给 CodeBuddy 上游的客户端版本标识从 2.187.0 更新为 2.191.1（上游 2026-12-13 发布，中间隔了五个版本）。过旧的客户端标识本身就是机器人特征，跟到最新可降低被上游风控识别、出现渠道间歇失败的概率。请求头的结构与数量均未变化，只是版本号前进；无数据库迁移、无配置变更、无连接需要重配，覆盖安装或换镜像即可。",
+      "titleEn": "v2.1.6: CodeBuddy client identity now on upstream 2.191.1",
+      "bodyEn": "The client version this build reports to the CodeBuddy upstream moves from 2.187.0 to 2.191.1 (upstream shipped it on 2026-12-13, five releases ahead). A stale client identity is itself a bot signature, so staying current lowers the chance of being flagged and seeing intermittent channel failures. The request header set and structure are unchanged — only the version moved. No database migration, no config change, no connection needs re-authorizing."
+    },
     {
       "date": "2026-11-26",
       "level": "fix",
@@ -83,15 +92,6 @@
       "body": "多账号时锁定一个号把当日 5000 赠送积分烧完才换号，绝不平摊；烧尽自动关闭、次日 0 点自动重开。开关在 Loomy 供应商页，默认关闭。",
       "titleEn": "Loomy daily grant first: single-account burn scheduling",
       "bodyEn": "Traffic sticks to one account until its 5000 daily points are fully burned, never spread thin; drained accounts auto-close and reopen at midnight. Toggle on the Loomy provider page, off by default."
-    },
-    {
-      "id": "2026-11-13-reasoning-fix",
-      "date": "2026-11-13",
-      "level": "info",
-      "title": "修复：只有思考没有正文的回复不再被客户端丢弃",
-      "body": "流式结束前自动把思考提升为正文；组合模式判定零可用内容时自动顺延下一模型。Hermes Agent 等严格客户端受益。",
-      "titleEn": "Fixed: reasoning-only responses no longer dropped",
-      "bodyEn": "Thinking content is promoted to the reply body before the stream ends; combo mode advances to the next model on zero usable content. Strict clients like Hermes Agent benefit."
     }
   ]
 }

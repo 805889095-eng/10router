@@ -2,6 +2,33 @@
 
 > 面向用户的精简更新见 [`public/i18n/changelog/`](https://github.com/805889095-eng/10router/tree/main/public/i18n/changelog)（`en.md` / `zh-CN.md` / `zh-TW.md`，仪表盘「Change Log」按界面语言加载对应文件）。本文件为完整开发日志，按版本从上往下排列。
 
+## v2.1.6 (2026-12-14)
+
+跟进版：CodeBuddy CLI 客户端指纹 2.187.0 → **2.191.1**。配置、连接、数据零迁移。
+
+### CodeBuddy 指纹跟进（`2.191.1`）
+
+- 口径以 npm `dist-tags.latest` 为准：`@tencent-ai/codebuddy-code` 当前 latest 为 **2.191.1**
+  （2026-12-13 15:03 UTC 发布）；本仓常量原停在 2.187.0，中间跨过 2.188.0 / 2.188.1 / 2.189.0 /
+  2.190.0 / 2.191.0 五个稳定版。
+- 只改单点常量：`open-sse/shared/codebuddyIdentity.js` 的 `CODEBUDDY_CLI_VERSION`（UA 与
+  `X-IDE-Version` 全部由它派生），并重录两组基线副本 —— `providers-baseline.json` 4 处、
+  `golden-url-header.test.js.snap` 12 组。改点集合共 3 个文件。
+- **「纯版本平移」的判据是头名字集合，不是 changelog 措辞**：拆 `dist-server/codebuddy.js`
+  与 2.187.0 逐项对比，模型请求头集合一致（9 个身份头 + `x-stainless-*` 七件），版本字面量仍只有一处。
+- 2.191.1 changelog 里「登录设备身份与主动登出吊销 / 本地持久化设备标识」指向**登录与设备登记
+  上报路径**（`mode:"report"`，含 `linuxHardwareUuid` 读 `/var/lib/dbus/machine-id`）。其中的
+  `X-Device-Id` / `X-Device-Name` / `X-Device-Token` / `X-Channel-Device-Id` 真实 CLI 在模型请求上
+  **从不发送**，因此故意不镜像 —— 真客户端没有的头，发了就是自报非官方客户端。
+- `x-codebuddy-request: 1` 继续不发（官方只在 LOCAL daemon 端点发）。UA 格式仍沿用已验证的
+  重构指纹 `CLI/x.y.z CodeBuddy/x.y.z`，未因上游改为运行时拼装而改动格式。
+
+### 验证
+
+- `tests/__baseline__/verify-providers.mjs` ✅ 124 providers 逐字段相等；`verify-alias.mjs` ✅ 296 tokens。
+- `translator/golden-url-header` 206 passed（`-u` 重录后 diff 仅两行版本号，无头结构增删）。
+- `unit/codebuddy-` 14 文件 131 passed。
+
 ## v2.1.5 (2026-11-26)
 
 修复版：v2.1.4 移植 QuWork 时漏了详情页接线，导致短信登录入口不存在。零迁移。

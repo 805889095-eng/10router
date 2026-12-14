@@ -2,6 +2,26 @@
 
 User-facing highlights per release. See [CHANGELOG.md](https://github.com/805889095-eng/10router/blob/main/CHANGELOG.md) for the full developer log.
 
+## v2.1.6 (2026-12-14)
+
+Follow-up release: **the CodeBuddy channel's client identity is now on the latest upstream
+version, 2.191.1.** No config, connection or data migration.
+
+### Improvements
+
+- **CodeBuddy client fingerprint brought up to date**: the client version this build reports to
+  the CodeBuddy upstream moves from 2.187.0 to 2.191.1 (upstream shipped 2.191.1 on 2026-12-13,
+  five releases ahead). A stale client identity is itself a bot signature, so staying on the
+  latest version lowers the chance of being flagged and seeing intermittent channel failures.
+- This release confirms the header **set and structure are unchanged** — only the version moved.
+  Headers that the official client only emits inside its own local process
+  (`x-codebuddy-request`) are still not sent, so the request never looks like a non-official client.
+
+### Upgrade notes
+
+- No database migration, no configuration change, no connection needs re-authorizing. Just
+  reinstall or swap the image. Nothing outside the CodeBuddy channel is affected.
+
 ## v2.1.5 (2026-11-26)
 
 Fixes one missed wire-up from v2.1.4: **the QuWork provider card had no way to open the
