@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { bucketByExpiry, expiryKey, isAuthFailure, MAX_BUCKETS, __test__ } from "../../open-sse/services/usage/lingxi.js";
 import { extractEarliestPackageExpiry } from "../../open-sse/services/usage/expiryExtractor.js";
 
@@ -90,6 +90,18 @@ describe("lingxi bucketByExpiry", () => {
 });
 
 describe("lingxi usage shape feeds the earliest-expiry badge", () => {
+  // 这个 describe 的断言用的是固定到期日（2026-12-10 / 12-20），而
+  // extractEarliestPackageExpiry 会按 Date.now() 丢掉「已经过期」的包：
+  // 日期一旦走到 2026-12-10 之后，最早到期就滑到 12-20，断言必红——
+  // 与代码无关的时间炸弹（2026-12-14 CI 实测 pass→fail，正是这个原因）。
+  // 冻结 Date.now 到该数据仍全部有效的时点，断言与真实时钟解耦。
+  beforeEach(() => {
+    vi.spyOn(Date, "now").mockReturnValue(new Date("2026-11-20T00:00:00+08:00").getTime());
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   // 连接行「最早到期」徽标由 extractEarliestPackageExpiry(usage) 写进
   // connection.earliestPackageExpiry（测试后台 / usage 路由两条路）。
   // 它把 isCreditBalance 行当永久余额跳过——桶行一旦带这个标志徽标就
