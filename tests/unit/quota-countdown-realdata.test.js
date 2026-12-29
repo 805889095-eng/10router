@@ -100,7 +100,16 @@ describe("真机形态：CodeBuddy CN 混合卡（耗尽月窗 + 耗尽包 + 满
       { id: "cb", provider: "codebuddy-cn", name: "#2055" },
       { id: "other", provider: "meoo", name: "M" },
     ];
-    const otherRows = [{ name: "Weekly", used: 0, total: 100, resetAt: "2026-12-31T00:00:00.000Z", recurring: true }];
+    // 非码响应方也要跟着 SHIFT 平移：写死绝对日期会在某天比 Monthly 更早，
+    // 用例自己红掉（2026-12-29 实红过：Monthly 平移后到 2027-01-02，硬编码的
+    // other 2026-12-31 反而成了更早的那个）。平移后相对间隔与捕获时刻一致。
+    const otherRows = [{
+      name: "Weekly",
+      used: 0,
+      total: 100,
+      resetAt: new Date(Date.parse("2026-12-31T00:00:00.000Z") + SHIFT).toISOString(),
+      recurring: true,
+    }];
     const sorted = sortVisibleConnections(
       conns,
       { cb: { quotas: rows }, other: { quotas: otherRows } },
