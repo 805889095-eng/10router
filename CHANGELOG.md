@@ -2,6 +2,50 @@
 
 > 面向用户的精简更新见 [`public/i18n/changelog/`](https://github.com/805889095-eng/10router/tree/main/public/i18n/changelog)（`en.md` / `zh-CN.md` / `zh-TW.md`，仪表盘「Change Log」按界面语言加载对应文件）。本文件为完整开发日志，按版本从上往下排列。
 
+## v2.1.7 (2026-12-29)
+
+跟进版：CodeBuddy CLI 客户端指纹 2.191.1 → **2.192.0**，并补掉 v2.1.6 漏网的一处 OAuth 轮询硬编码指纹。
+配置、连接、数据零迁移。
+
+### CodeBuddy 指纹跟进（`2.192.0`）
+
+- 口径以 npm `dist-tags.latest` 为准：`@tencent-ai/codebuddy-code` 当前 latest 为 **2.192.0**
+  （2026-12-25 14:50 UTC 发布）；本仓常量原停在 2.191.1，中间跨过 2.191.2 / 2.191.3 / 2.191.5 /
+  2.191.6 / 2.191.8 / 2.191.9 等正式版。
+- 只改单点常量：`open-sse/shared/codebuddyIdentity.js` 的 `CODEBUDDY_CLI_VERSION`（UA 与
+  `X-IDE-Version` 全部由它派生），并重录两组基线副本 —— `providers-baseline.json` 4 处、
+  `golden-url-header.test.js.snap` 12 组。改点集合共 3 个文件。
+- **「纯版本平移」的判据是头名字集合，不是 changelog 措辞**：拆 `dist-server/codebuddy.js`
+  与 2.191.1 逐项对比，`X-*` 头名字 70 个完全一致（diff 为空），版本字面量仍只有一处；
+  2.192.0 的变更面是 `.agents/skills` 默认发现、沙箱文件虚拟化、子 Agent 预算可配置、
+  Web UI 反向代理与多子代理任务认领修复，无模型请求头改动。
+- `x-codebuddy-request: 1` 继续不发（官方只在 LOCAL daemon 端点发）。`X-Device-*` 系列仍属
+  登录/设备登记上报路径，模型请求从不镜像。
+
+### 修复：CN OAuth 轮询路径漏网的硬编码指纹（`89d3e145`）
+
+- 线上 v2.1.6 容器实测：模型请求已发 2.191.1（模板派生），但 `.next` 里仍有 5 处
+  `CLI/2.186.0 CodeBuddy/2.186.0` 字面量，来自 `codebuddy-cn.js` 的 `oauth.userAgent` ——
+  2.187.0 追版时漏掉的那一份，整条 OAuth 扫码/轮询路径跟了五个版本没动。
+- 原因：intl 侧一直引用 `CODEBUDDY_USER_AGENT`，CN 侧手写了一份字面量。现在两边同源，
+  全部由 `CODEBUDDY_CLI_VERSION` 派生。
+
+### 测试：两个日期时间炸弹（`9a7dba12` / `7a94ed2c`）
+
+- `unit/lingxi-usage-buckets`：断言用固定日期 2026-12-10 / 12-20，时钟走过 12-10 后「最早到期」
+  滑位，测试必然转红；改为 `spyOn(Date,'now')` 冻结在数据有效时点。
+- `unit/quota-countdown-realdata`：夹具整体按 SHIFT 平移到「现在」，但对照的 other 行写死
+  2026-12-31，跨过该日后它反而比 Monthly 更早，沙漏序断言翻面；改为同样按 SHIFT 平移。
+
+### 验证
+
+- `tests/__baseline__/verify-providers.mjs` ✅ 124 providers 逐字段相等；`verify-alias.mjs` ✅ 296 tokens；
+  `verify-oauth-urls.mjs` ✅。
+- `translator/golden-url-header` 206 passed。
+- `unit/codebuddy-` 14 文件 131 passed。
+- 全量 vitest 4.1.12 + 回归门禁 `verify-no-regression` ✅（now fails=38, baseline=38, inventory=6492, all known）；
+  eslint no-undef gate 0 错；`audit-capabilities --check` ✅。
+
 ## v2.1.6 (2026-12-14)
 
 跟进版：CodeBuddy CLI 客户端指纹 2.187.0 → **2.191.1**。配置、连接、数据零迁移。

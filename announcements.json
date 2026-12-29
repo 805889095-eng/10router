@@ -7,8 +7,17 @@
     "link": "可选，显示「了解更多」按钮",
     "note": "id 唯一且不变更（未读红点与已读标记依赖它）；本文件推送到 main 即生效，无需发版"
   },
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-29",
   "items": [
+    {
+      "id": "2026-12-29-217-codebuddy-fingerprint",
+      "date": "2026-12-29",
+      "level": "info",
+      "title": "v2.1.7：CodeBuddy 客户端身份跟进到 2.192.0 + 补掉漏网的 OAuth 旧指纹",
+      "body": "本版把发给 CodeBuddy 上游的客户端版本标识从 2.191.1 更新为 2.192.0（上游 2026-12-25 发布），请求头结构与数量均未变化，只是版本号前进。同时补掉一处 v2.1.6 没跟上的：CN 渠道扫码登录 / 轮询的 UA 里还写着手工字面量 2.186.0，现在改成和其它 CodeBuddy 请求同源。无数据库迁移、无配置变更、无连接需要重配，覆盖安装或换镜像即可。",
+      "titleEn": "v2.1.7: CodeBuddy client identity now on 2.192.0, plus a missed OAuth fingerprint fixed",
+      "bodyEn": "The client version this build reports to the CodeBuddy upstream moves from 2.191.1 to 2.192.0 (upstream shipped it on 2026-12-25). The request header set and structure are unchanged — only the version moved. This release also fixes a hardcoded 2.186.0 user agent that v2.1.6 missed on the CN channel's QR-login / poll path; it now derives from the same single constant as every other CodeBuddy request. No database migration, no config change, no connection needs re-authorizing."
+    },
     {
       "id": "2026-12-14-216-codebuddy-fingerprint",
       "date": "2026-12-14",
@@ -83,15 +92,6 @@
       "body": "官方 OAuth 或直接粘贴 Key 两种接入方式；模型目录实时同步网关；用量卡显示积分余额，每日登录可领积分。",
       "titleEn": "Meoo added: a new free pool from Alibaba Cloud",
       "bodyEn": "Official OAuth or paste-a-key onboarding; the model catalog mirrors the live gateway; the quota card shows your points balance with a daily login claim."
-    },
-    {
-      "id": "2026-11-13-loomy-daily-first",
-      "date": "2026-11-13",
-      "level": "feature",
-      "title": "Loomy 每日赠送积分优先：单账号烧穿调度",
-      "body": "多账号时锁定一个号把当日 5000 赠送积分烧完才换号，绝不平摊；烧尽自动关闭、次日 0 点自动重开。开关在 Loomy 供应商页，默认关闭。",
-      "titleEn": "Loomy daily grant first: single-account burn scheduling",
-      "bodyEn": "Traffic sticks to one account until its 5000 daily points are fully burned, never spread thin; drained accounts auto-close and reopen at midnight. Toggle on the Loomy provider page, off by default."
     }
   ]
 }

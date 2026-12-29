@@ -2,6 +2,34 @@
 
 User-facing highlights per release. See [CHANGELOG.md](https://github.com/805889095-eng/10router/blob/main/CHANGELOG.md) for the full developer log.
 
+## v2.1.7 (2026-12-29)
+
+Follow-up release: **the CodeBuddy channel's client identity is now on the latest upstream
+version, 2.192.0**, plus a missed hardcoded fingerprint on the CN OAuth poll path is fixed.
+No config, connection or data migration.
+
+### Improvements
+
+- **CodeBuddy client fingerprint brought up to date**: the client version this build reports to
+  the CodeBuddy upstream moves from 2.191.1 to 2.192.0 (upstream shipped 2.192.0 on 2026-12-25,
+  eight releases ahead). A stale client identity is itself a bot signature, so staying on the
+  latest version lowers the chance of being flagged and seeing intermittent channel failures.
+- This release confirms the header **set and structure are unchanged** — the bundle's 70 `X-*`
+  header names are byte-identical to 2.191.1, only the version moved.
+
+### Fixes
+
+- **CN OAuth (QR scan / poll) path sent a five-version-old client identity**: the CN channel
+  still had a hand-written `CLI/2.186.0 CodeBuddy/2.186.0` literal in its OAuth user agent that
+  the 2.187.0 bump missed. It now derives from the same single version constant as every other
+  CodeBuddy request.
+- Two date-based test time bombs fixed so the CI regression gate stays green as the clock moves.
+
+### Upgrade notes
+
+- No database migration, no configuration change, no connection needs re-authorizing. Just
+  reinstall or swap the image. Nothing outside the CodeBuddy channel is affected.
+
 ## v2.1.6 (2026-12-14)
 
 Follow-up release: **the CodeBuddy channel's client identity is now on the latest upstream
